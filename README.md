@@ -1,4 +1,4 @@
-# OrderFlow 2.0 — Order & Inventory Management
+# OrderFlow 2.0 - Order & Inventory Management
 
 A local full-stack application built with **Python, FastAPI, SQLAlchemy, PostgreSQL, Redis, Alembic, Pytest, Docker, HTML5, CSS3, and vanilla JavaScript**. The frontend is served by FastAPI: there is no React, Node.js, npm or separate frontend server to install.
 
