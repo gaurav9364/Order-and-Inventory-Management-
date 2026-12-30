@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142c30">
+  <title>OrderFlow | Operations</title>
+  <link rel="stylesheet" href="/app/styles.css">
+  <script type="module" src="/app/app.js"></script>
+</head>
+<body>
+  <main id="login-screen" class="login-screen" hidden>
+    <section class="login-aside">
+      <a class="brand" href="/app/"><span class="brand-mark">OF</span><span>OrderFlow</span></a>
+      <div class="login-message">
+        <p class="eyebrow">Operations workspace</p>
+        <h1>Make every order count.</h1>
+        <p>Manage orders, stock and customer records in one connected workspace.</p>
+        <div class="login-graphic" aria-hidden="true">
+          <div class="graphic-top"><span>Order workflow</span><span class="graphic-dot"></span></div>
+          <div class="graphic-step"><span class="graphic-icon">1</span><div><strong>Order confirmed</strong><small>Transactional processing</small></div><span class="graphic-check">✓</span></div>
+          <div class="graphic-step"><span class="graphic-icon">2</span><div><strong>Inventory reserved</strong><small>Real-time stock updates</small></div><span class="graphic-check">✓</span></div>
+          <div class="graphic-step"><span class="graphic-icon">3</span><div><strong>Shipping calculated</strong><small>Integrated shipping quote</small></div><span class="graphic-check">✓</span></div>
+        </div>
+      </div>
+      <small>OrderFlow · Local development workspace</small>
+    </section>
+    <section class="login-main">
+      <form id="login-form" class="login-form">
+        <div class="mobile-brand brand"><span class="brand-mark">OF</span><span>OrderFlow</span></div>
+        <p class="eyebrow">Secure sign-in</p>
+        <h2>Welcome back</h2>
+        <p class="muted">Sign in with your workspace account.</p>
+        <label>Email address<input type="email" name="email" autocomplete="username" placeholder="you@example.com" required maxlength="254"></label>
+        <label>Password<input type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required maxlength="128"></label>
+        <p id="login-error" class="form-error" role="alert" hidden></p>
+        <button class="primary full" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <p class="login-help">No account yet? Create an administrator through the local setup command in the README.</p>
+      </form>
+    </section>
+  </main>
+
+  <div id="workspace" class="workspace" hidden>
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">OF</span><span>OrderFlow</span></a>
+      <p class="nav-label">WORKSPACE</p>
+      <nav id="nav" aria-label="Main navigation">
+        <a href="#dashboard" data-page="dashboard"><span aria-hidden="true">◫</span> Overview</a>
+        <a href="#orders" data-page="orders"><span aria-hidden="true">▤</span> Orders</a>
+        <a href="#products" data-page="products"><span aria-hidden="true">◈</span> Products</a>
+        <a href="#inventory" data-page="inventory"><span aria-hidden="true">▥</span> Inventory</a>
+        <a href="#customers" data-page="customers"><span aria-hidden="true">◎</span> Customers</a>
+        <a href="#analytics" data-page="analytics"><span aria-hidden="true">▧</span> Analytics</a>
+        <a href="#team" data-page="team" id="team-nav" hidden><span aria-hidden="true">◉</span> Team access</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="docs-link" href="/docs" target="_blank" rel="noopener">API documentation ↗</a>
+        <div class="account"><span class="avatar" id="avatar"></span><span><strong id="account-name"></strong><small id="account-role"></small></span></div>
+        <button id="logout" class="logout">Sign out <span>↗</span></button>
+      </div>
+    </aside>
+    <section class="main-area">
+      <header class="topbar">
+        <button id="menu" class="menu-button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumb">Overview</strong></div>
+        <div class="topbar-right"><span id="service-status" class="service-status"><i></i> Checking connection</span><button id="refresh" class="secondary icon-btn" title="Refresh data" aria-label="Refresh data">↻</button></div>
+      </header>
+      <main id="content" class="content" aria-live="polite"></main>
+    </section>
+  </div>
+  <dialog id="dialog" class="dialog"><div class="dialog-header"><div><h2 id="dialog-title"></h2><p id="dialog-description" class="muted"></p></div><button id="dialog-close" class="secondary icon-btn" aria-label="Close dialog">×</button></div><div id="dialog-body"></div></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>
